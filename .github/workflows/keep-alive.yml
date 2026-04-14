@@ -1,0 +1,14 @@
+# Keeps the deployed backend warm by pinging every 10 minutes (prevents cold starts on Render/Railway)
+name: Keep Alive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping backend health endpoint
+        run: |
+          curl -fsS https://your-app.onrender.com/health || echo "Backend not responding"

@@ -1,0 +1,6 @@
+# Deploy ONLY Dockerrun.aws.json + .ebextensions (pre-built image from ECR)
+# Exclude everything else so EB pulls the image instead of building from Dockerfile
+*
+!Dockerrun.aws.json
+!.ebextensions/
+!.ebextensions/**

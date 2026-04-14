@@ -1,0 +1,6 @@
+# Cloud Run profile - activate with SPRING_PROFILES_ACTIVE=cloudrun
+# Set DB_URL, DB_USER, DB_PASSWORD via Cloud Run environment variables or Secret Manager
+# For Cloud SQL: DB_URL=jdbc:postgresql:///DB_NAME?cloudSqlInstance=PROJECT:REGION:INSTANCE&socketFactory=com.google.cloud.sql.postgres.SocketFactory
+spring:
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect

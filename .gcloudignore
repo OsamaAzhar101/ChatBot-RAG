@@ -1,0 +1,15 @@
+# Exclude from gcloud run deploy --source uploads
+.git
+.gitignore
+.github
+*.md
+.env
+.env.*
+frontend/node_modules
+frontend/build
+*.log
+.DS_Store
+.idea
+.vscode
+*.iml
+target/

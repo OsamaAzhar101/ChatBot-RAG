@@ -1,0 +1,11 @@
+# AWS profile - H2 in-memory, no external DB
+# Set SPRING_PROFILES_ACTIVE=aws when deploying
+# Env vars: GROQ_API_KEY, HUGGINGFACE_TOKEN (optional for AI features)
+spring:
+  datasource:
+    url: jdbc:h2:mem:guavagpt;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect

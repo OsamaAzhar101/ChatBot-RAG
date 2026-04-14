@@ -1,0 +1,9 @@
+CREATE TABLE token (
+    id SERIAL PRIMARY KEY,
+    token VARCHAR(255) UNIQUE NOT NULL,
+    token_type VARCHAR(50),
+    revoked BOOLEAN DEFAULT FALSE,
+    expired BOOLEAN DEFAULT FALSE,
+    user_id INTEGER,
+    CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES _user(id)
+);

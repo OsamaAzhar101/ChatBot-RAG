@@ -1,0 +1,204 @@
+/* ModernDashboard.css */
+
+/* Root container */
+.dashboard-root {
+  display: flex;
+  background-color: #f9faf7;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Drawer */
+.drawer-paper {
+  width: 260px !important;
+  box-sizing: border-box;
+  background-color: #556b2f;
+  color: #ffffff;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease;
+}
+
+.drawer-header {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 24px;
+  letter-spacing: 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  user-select: none;
+  text-transform: uppercase;
+  font-family: 'Georgia', serif;
+  margin-bottom: 8px;
+}
+
+/* Drawer list items */
+.drawer-list-item {
+  color: #ffffff;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.drawer-list-item:hover,
+.drawer-list-item.selected {
+  background-color: #6b8e23;
+}
+
+/* Main content */
+.main-content {
+  flex-grow: 1;
+  padding: 32px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #6b8e23 transparent;
+}
+
+.main-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+  background-color: #6b8e23;
+  border-radius: 4px;
+}
+
+.main-content::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+/* Typography colors */
+.primary-color {
+  color: #556b2f;
+}
+
+.subtitle-color {
+  color: #4b5320;
+}
+
+/* Cards container */
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 40px;
+  max-width: 1000px;
+}
+
+/* Individual card */
+.dashboard-card {
+  flex: 1 1 240px;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(85, 107, 47, 0.3),
+    0 0 6px rgba(255, 255, 255, 0.15);
+  transition: transform 0.3s ease;
+  cursor: default;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  gap: 16px;
+}
+
+.dashboard-card:hover {
+  transform: scale(1.05);
+}
+
+.card-icon-wrapper {
+  padding: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+}
+
+/* Controls container */
+.controls-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+  max-width: 1000px;
+}
+
+.control-input {
+  flex-grow: 1;
+  min-width: 220px;
+}
+
+.control-select {
+  min-width: 160px;
+}
+
+/* TextField styles overrides */
+.MuiOutlinedInput-root {
+  border-color: #8a9a3c;
+}
+
+.MuiOutlinedInput-root:hover fieldset {
+  border-color: #6b8e23 !important;
+}
+
+.MuiOutlinedInput-root.Mui-focused fieldset {
+  border-color: #556b2f !important;
+}
+
+/* Select input overrides */
+.MuiSelect-select {
+  color: #4a4a4a;
+}
+
+.MuiSelect-icon {
+  color: #8a9a3c;
+}
+
+/* Dropdown menu */
+.MuiPaper-root {
+  background-color: #f0f4c3 !important;
+  color: #4a4a4a !important;
+}
+
+/* Questions list */
+.questions-list {
+  max-width: 1000px;
+}
+
+.question-item {
+  padding: 16px;
+  border-radius: 6px;
+  background-color: white;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(85, 107, 47, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.question-title {
+  font-weight: 700;
+  color: #556b2f;
+}
+
+.question-meta {
+  font-size: 0.9rem;
+  color: #666666;
+  display: flex;
+  justify-content: space-between;
+}
+
+.reset-button {
+  background-color: #556b2f;
+  color: white;
+  margin-left: auto;
+  margin-bottom: 24px;
+}
+
+.reset-button:hover {
+  background-color: #6b8e23;
+}

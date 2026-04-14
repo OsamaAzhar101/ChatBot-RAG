@@ -1,0 +1,10 @@
+# Railway profile - activate with SPRING_PROFILES_ACTIVE=railway
+# Requires PostgreSQL service linked; Railway injects PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD
+spring:
+  datasource:
+    url: jdbc:postgresql://${PGHOST}:${PGPORT}/${PGDATABASE}
+    username: ${PGUSER}
+    password: ${PGPASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect

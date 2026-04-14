@@ -1,0 +1,49 @@
+# DigitalOcean App Platform spec - deploy GuavaGPT
+# Docs: https://docs.digitalocean.com/products/app-platform/reference/app-spec/
+
+name: guavagpt
+region: nyc
+
+# Backend - Spring Boot (uses Dockerfile)
+services:
+  - name: api
+    github:
+      repo: OsamaAzhar101/guava
+      branch: master
+      deploy_on_push: true
+    dockerfile_path: Dockerfile
+    source_dir: /
+    http_port: 8080
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    # Add GROQ_API_KEY and HUGGINGFACE_TOKEN in App Platform dashboard after creation
+
+# Frontend - React static site (uses relative /api when served behind same ingress)
+static_sites:
+  - name: web
+    github:
+      repo: OsamaAzhar101/guava
+      branch: master
+      deploy_on_push: true
+    source_dir: frontend
+    build_command: npm ci && DISABLE_ESLINT_PLUGIN=true npm run build
+    output_dir: build
+    envs:
+      - key: REACT_APP_API_BASE_URL
+        value: ""
+        type: GENERAL
+        scope: BUILD_TIME
+
+# Route /api to backend, / to frontend (same domain)
+ingress:
+  rules:
+    - match:
+        path:
+          prefix: /api
+      component:
+        name: api
+    - match:
+        path:
+          prefix: /
+      component:
+        name: web

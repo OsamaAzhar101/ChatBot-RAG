@@ -1,0 +1,165 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8" />-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1" />-->
+<!--    <title>Signup Page</title>-->
+<!--    <style>-->
+<!--        /* Reset some default styles */-->
+<!--        * {-->
+<!--            box-sizing: border-box;-->
+<!--        }-->
+<!--        body {-->
+<!--            font-family: Arial, sans-serif;-->
+<!--            background: #f4f6f8;-->
+<!--            display: flex;-->
+<!--            justify-content: center;-->
+<!--            align-items: center;-->
+<!--            height: 100vh;-->
+<!--            margin: 0;-->
+<!--        }-->
+<!--        .signup-container {-->
+<!--            background: #fff;-->
+<!--            padding: 30px 40px;-->
+<!--            border-radius: 8px;-->
+<!--            box-shadow: 0 4px 12px rgba(0,0,0,0.1);-->
+<!--            width: 350px;-->
+<!--        }-->
+<!--        h2 {-->
+<!--            text-align: center;-->
+<!--            margin-bottom: 25px;-->
+<!--            color: #333;-->
+<!--        }-->
+<!--        form {-->
+<!--            display: flex;-->
+<!--            flex-direction: column;-->
+<!--        }-->
+<!--        input[type="text"],-->
+<!--        input[type="email"],-->
+<!--        input[type="password"],-->
+<!--        select {-->
+<!--            padding: 10px 12px;-->
+<!--            margin-bottom: 18px;-->
+<!--            border: 1.5px solid #ccc;-->
+<!--            border-radius: 5px;-->
+<!--            font-size: 15px;-->
+<!--            transition: border-color 0.3s;-->
+<!--        }-->
+<!--        input[type="text"]:focus,-->
+<!--        input[type="email"]:focus,-->
+<!--        input[type="password"]:focus,-->
+<!--        select:focus {-->
+<!--            border-color: #007BFF;-->
+<!--            outline: none;-->
+<!--        }-->
+<!--        button {-->
+<!--            padding: 12px;-->
+<!--            background-color: #007BFF;-->
+<!--            color: white;-->
+<!--            border: none;-->
+<!--            border-radius: 6px;-->
+<!--            font-size: 16px;-->
+<!--            cursor: pointer;-->
+<!--            transition: background-color 0.3s;-->
+<!--        }-->
+<!--        button:hover {-->
+<!--            background-color: #0056b3;-->
+<!--        }-->
+<!--        .message {-->
+<!--            margin-top: 15px;-->
+<!--            padding: 10px;-->
+<!--            border-radius: 5px;-->
+<!--            font-weight: 600;-->
+<!--            text-align: center;-->
+<!--            display: none;-->
+<!--        }-->
+<!--        .message.success {-->
+<!--            color: #155724;-->
+<!--            background-color: #d4edda;-->
+<!--            border: 1px solid #c3e6cb;-->
+<!--            display: block;-->
+<!--        }-->
+<!--        .message.error {-->
+<!--            color: #721c24;-->
+<!--            background-color: #f8d7da;-->
+<!--            border: 1px solid #f5c6cb;-->
+<!--            display: block;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<div class="signup-container">-->
+<!--    <h2>Sign Up</h2>-->
+<!--    <form id="signupForm">-->
+<!--        <input type="text" name="firstname" placeholder="First Name" required />-->
+<!--        <input type="text" name="lastname" placeholder="Last Name" required />-->
+<!--        <input type="email" name="email" placeholder="Email" required />-->
+<!--        <input type="password" name="password" placeholder="Password" required />-->
+<!--        <select name="role" required>-->
+<!--            <option value="" disabled selected>Select Role</option>-->
+<!--            <option value="USER">User</option>-->
+<!--            <option value="ADMIN">Admin</option>-->
+<!--        </select>-->
+<!--        <button type="submit">Sign Up</button>-->
+<!--    </form>-->
+<!--    <div id="message" class="message"></div>-->
+<!--</div>-->
+
+<!--<script>-->
+<!--    const form = document.getElementById('signupForm');-->
+<!--    const messageBox = document.getElementById('message');-->
+
+<!--    form.addEventListener('submit', async (event) => {-->
+<!--        event.preventDefault();-->
+<!--        messageBox.style.display = 'none';-->
+<!--        messageBox.textContent = '';-->
+
+<!--        const formData = new FormData(form);-->
+<!--        const data = {-->
+<!--            firstname: formData.get('firstname'),-->
+<!--            lastname: formData.get('lastname'),-->
+<!--            email: formData.get('email'),-->
+<!--            password: formData.get('password'),-->
+<!--            role: formData.get('role'),-->
+<!--        };-->
+
+<!--        try {-->
+<!--            const response = await fetch('http://localhost:8080/api/v1/auth/register', {-->
+<!--                method: 'POST',-->
+<!--                headers: {-->
+<!--                    'Content-Type': 'application/json',-->
+<!--                },-->
+<!--                body: JSON.stringify(data),-->
+<!--            });-->
+
+<!--            if (!response.ok) {-->
+<!--                const errorData = await response.json();-->
+<!--                throw new Error(errorData.message || 'Registration failed');-->
+<!--            }-->
+
+<!--            const result = await response.json();-->
+
+<!--            const accessToken = result.access_token;  // <&#45;&#45; changed here-->
+
+
+<!--            if (accessToken) {-->
+<!--                localStorage.setItem('accessToken', accessToken);-->
+<!--                console.log('Access Token:', accessToken);-->
+<!--                messageBox.textContent = 'Signup successful!';-->
+<!--                messageBox.className = 'message success';-->
+<!--                messageBox.style.display = 'block';-->
+<!--                form.reset();-->
+<!--            } else {-->
+<!--                throw new Error('No access token received');-->
+<!--            }-->
+<!--        } catch (error) {-->
+<!--            messageBox.textContent = error.message;-->
+<!--            messageBox.className = 'message error';-->
+<!--            messageBox.style.display = 'block';-->
+<!--        }-->
+<!--    });-->
+<!--</script>-->
+
+<!--</body>-->
+<!--</html>-->

@@ -1,0 +1,54 @@
+server:
+  port: ${PORT:8080}
+
+# Set GROQ_API_KEY and HUGGINGFACE_TOKEN in the environment (never commit real values).
+groq:
+  api-key: ${GROQ_API_KEY:}
+huggingface:
+  api-key: ${HUGGINGFACE_TOKEN:}
+
+app:
+  seed:
+    # If set, creates superadmin@guavagpt.local on first run. Use a strong password in production.
+    superadmin-password: ${SEED_SUPERADMIN_PASSWORD:}
+
+spring:
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 0
+          must-revalidate: true
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:guavagpt;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+    driver-class-name: ${DB_DRIVER:org.h2.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+    database: ${DB_PLATFORM:h2}
+    database-platform: ${DB_DIALECT:org.hibernate.dialect.H2Dialect}
+
+application:
+  security:
+    jwt:
+      # Base64-encoded signing key. Override JWT_SECRET_KEY in production (e.g. openssl rand -base64 32).
+      secret-key: ${JWT_SECRET_KEY:ZGV2LWp3dC1zZWNyZXQtY2hhbmdlLW1lLWZvci1wcm9kISE=}
+      expiration: 86400000 # a day
+      refresh-token:
+        expiration: 604800000 # 7 days
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    com.oasys.security: DEBUG
+    org.springframework.web.filter.CommonsRequestLoggingFilter: DEBUG
+
+web:
+  resources:
+    add-mappings: true

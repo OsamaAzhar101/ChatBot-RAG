@@ -1,0 +1,6 @@
+# Fly.io profile - activate with SPRING_PROFILES_ACTIVE=fly
+# DataSource is configured from DATABASE_URL by FlyDataSourceConfig when present
+# Set GROQ_API_KEY and HUGGINGFACE_TOKEN via: fly secrets set
+spring:
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
